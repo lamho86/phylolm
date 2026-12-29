@@ -136,7 +136,7 @@ phylolm <- function(formula, data=list(), phy,
     return(val)
   }
   get_value_model <- function(values, values.default, model, measurement_error, input_error_flag) {
-    if (model != "BM") {
+    if (!(model %in% c("BM", "trend"))) {
       if (model %in% OU) param <- "alpha"
       if (model == "lambda") param <- "lambda"
       if (model == "kappa") param <- "kappa"
